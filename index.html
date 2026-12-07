@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Live Neon Clock</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  body {
+    background: radial-gradient(circle at center, #111827 0%, #030712 100%);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #38bdf8;
+    overflow: hidden;
+    user-select: none;
+  }
+  .clock {
+    font-size: 8vw;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-shadow: 0 0 25px rgba(56, 189, 248, 0.6);
+  }
+  .ampm {
+    font-size: 2.5vw;
+    margin-left: 10px;
+    color: #7dd3fc;
+  }
+  .date {
+    margin-top: 15px;
+    font-size: 1.8vw;
+    color: #94a3b8;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+
+<div class="clock">
+  <span id="time">00:00:00</span><span class="ampm" id="ampm">AM</span>
+</div>
+<div class="date" id="date">Loading...</div>
+
+<script>
+  function updateClock() {
+    const now = new Date();
+    let hours = now.getHours();
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    const seconds = String(now.getSeconds()).padStart(2, '0');
+    const ampm = hours >= 12 ? 'PM' : 'AM';
+
+    hours = hours % 12;
+    hours = hours ? hours : 12;
+    const strHours = String(hours).padStart(2, '0');
+
+    document.getElementById('time').textContent = `${strHours}:${minutes}:${seconds}`;
+    document.getElementById('ampm').textContent = ampm;
+
+    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    document.getElementById('date').textContent = now.toLocaleDateString('en-US', options);
+  }
+
+  setInterval(updateClock, 1000);
+  updateClock();
+</script>
+
+</body>
+</html>
